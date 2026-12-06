@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lumo | A tutor that proves you learned</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div id="splash">
+      <div>
+        <svg class="lg" viewBox="0 0 200 200">
+          <g class="glow">
+            <circle
+              cx="100"
+              cy="16"
+              r="10"
+              fill="#fff"
+              stroke="#1B1534"
+              stroke-width="4"
+            />
+          </g>
+          <line
+            x1="100"
+            y1="44"
+            x2="100"
+            y2="26"
+            stroke="#1B1534"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+          <path
+            class="dr"
+            d="M44 120 C40 70 70 44 100 44 C130 44 160 70 156 120 C154 156 130 176 100 176 C70 176 46 156 44 120Z"
+            fill="#FFC93C"
+            stroke="#1B1534"
+            stroke-width="5"
+          />
+          <circle
+            cx="77"
+            cy="90"
+            r="15"
+            fill="#fff"
+            stroke="#1B1534"
+            stroke-width="4"
+          />
+          <circle
+            cx="123"
+            cy="90"
+            r="15"
+            fill="#fff"
+            stroke="#1B1534"
+            stroke-width="4"
+          />
+          <circle cx="80" cy="92" r="7" fill="#1B1534" />
+          <circle cx="126" cy="92" r="7" fill="#1B1534" />
+          <path
+            d="M80 112 Q100 134 120 112"
+            fill="none"
+            stroke="#1B1534"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+        </svg>
+        <div class="wm">
+          <span style="animation-delay: 0.5s">l</span
+          ><span style="animation-delay: 0.6s">u</span
+          ><span style="animation-delay: 0.7s">m</span
+          ><span style="animation-delay: 0.8s">o</span>
+        </div>
+        <div class="tg">a tutor that proves you learned</div>
+        <div class="pb"><i id="sbar"></i></div>
+        <div class="st2" id="stxt">Waking up Lumo...</div>
+      </div>
+    </div>
+    <div id="set" onclick="if (event.target.id === 'set') closeSet();">
+      <div class="card">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <h2 style="font-size: 26px">Settings</h2>
+          <button class="btn sm" onclick="closeSet()">Close</button>
+        </div>
+        <div style="margin-top: 12px">
+          <b>Mascot</b>
+          <div
+            id="masrow"
+            class="row"
+            style="margin-top: 8px; flex-wrap: wrap"
+          ></div>
+          <div style="font-size: 12px; color: var(--mut); margin-top: 4px">
+            Your picture stays in this browser only.
+          </div>
+        </div>
+        <div class="cmp2">
+          <div>
+            <b>Demo mode (no key)</b
+            ><span
+              >Pre-authored syllabus, questions and notes, plus your own
+              uploaded past papers. Nothing is live AI.</span
+            >
+          </div>
+          <div>
+            <b>With your key: live generation</b
+            ><span
+              >Syllabus fetched for any subject, fresh AI questions for any
+              topic, AI explanations. Not live-tested yet.</span
+            >
+          </div>
+        </div>
+        <div class="k" style="margin-top: 18px">
+          AI key (optional) <span id="aistat" class="badge b-wa">AI off</span>
+        </div>
+        <p class="lead" style="font-size: 14px">
+          Paste your own OpenAI API key to switch on: fetching a syllabus for
+          any subject, AI-generated questions for any topic, and AI
+          explanations. The key is stored only in this browser and sent only to
+          OpenAI. Without a key, Lumo still works with pre-authored subjects,
+          the fractions engine and your uploaded past papers.
+        </p>
+        <input
+          id="keyi"
+          type="password"
+          placeholder="sk-..."
+          style="margin-top: 8px"
+        />
+        <div class="row">
+          <button class="btn pri" onclick="saveKey()">Save key</button
+          ><button
+            class="btn"
+            onclick="
+              $('keyi').value = '';
+              saveKey();
+            "
+          >
+            Remove key
+          </button>
+        </div>
+      </div>
+    </div>
+    <span class="float" style="left: 4%; top: 18%; font-size: 90px">½</span
+    ><span
+      class="float"
+      style="right: 5%; top: 50%; font-size: 120px; animation-delay: -4s"
+      >¾</span
+    ><span
+      class="float"
+      style="left: 40%; bottom: 2%; font-size: 80px; animation-delay: -8s"
+      >⅓</span
+    >
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <div class="logo">
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#1B1534"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0012 3z"
+              />
+            </svg>
+          </div>
+          <div>
+            <h1>lumo</h1>
+            <div class="tagl">
+              A tutor for every learner, with proof that you actually learned
+            </div>
+          </div>
+        </div>
+        <div
+          style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"
+        >
+          <div class="steps" id="steps"></div>
+          <span class="chip" id="aichip" onclick="openSet()">AI off</span
+          ><button class="gear" onclick="openSet()">⚙ Settings</button>
+        </div>
+      </header>
+      <div class="grid">
+        <aside class="card">
+          <div class="mas" id="mas"></div>
+          <div class="k">Your skill map</div>
+          <div id="map"></div>
+          <div class="gain" id="gain"></div>
+        </aside>
+        <section class="card main" id="main"></section>
+      </div>
+    </div>
+    <script src="core/utils.js"></script>
+    <script src="engine/content.js"></script>
+    <script src="ui/mascot.js"></script>
+    <script src="engine/visuals.js"></script>
+    <script src="engine/pedagogy.js"></script>
+    <script src="engine/generator.js"></script>
+    <script src="core/state.js"></script>
+    <script src="engine/flow.js"></script>
+    <script src="ui/render.js"></script>
+    <script src="engine/tutor.js"></script>
+    <script src="subjects/bank.js"></script>
+    <script src="subjects/subjects.js"></script>
+    <script src="services/ai.js"></script>
+    <script src="services/voice.js"></script>
+    <script src="subjects/syllabus.js"></script>
+    <script src="ui/settings.js"></script>
+    <script src="core/main.js"></script>
+  </body>
+</html>
