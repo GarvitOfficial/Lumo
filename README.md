@@ -231,6 +231,4 @@ Lumo uses a **zero-build, ordered-script architecture**: `index.html` loads 17 p
 
 ---
 
-## License
 
-Licensed under the [MIT License](LICENSE).
